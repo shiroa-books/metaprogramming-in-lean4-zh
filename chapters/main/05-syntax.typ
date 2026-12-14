@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "语法", is-chapter: true)
+#show: book-page.with(title: "5. 语法", is-chapter: true)
 
 本章主要讨论在 Lean 中声明和操作语法的方法。由于操作语法的方式有很多种，我们不会在这里深入探讨，而是将相当一部分内容留到后续章节。
 

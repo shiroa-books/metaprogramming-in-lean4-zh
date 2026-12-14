@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "MetaM", is-chapter: true)
+#show: book-page.with(title: "4. MetaM", is-chapter: true)
 
 Lean 4 元编程 API 围绕着一系列单子（Monad）组织起来。主要有四个：
 

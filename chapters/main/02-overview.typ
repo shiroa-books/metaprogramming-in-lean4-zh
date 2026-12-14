@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "概述", is-chapter: true)
+#show: book-page.with(title: "2. 概述", is-chapter: true)
 
 在本章中，我们将概述 Lean 编译过程中涉及的主要步骤，包括解析（parsing）、详译（elaboration）和求值（evaluation）。正如介绍中提到的，Lean 中的元编程需要深入这个过程的核心。我们将探索所涉及的基本对象 `Expr` 和 `Syntax`，了解它们的含义，并发现如何将一个对象转换为另一个对象（并转换回来！）。
 

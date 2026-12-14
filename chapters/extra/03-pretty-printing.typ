@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "美观打印", is-chapter: true)
+#show: book-page.with(title: "12. 美观打印", is-chapter: true)
 
 Lean 的美观打印器用于向用户呈现已详译的术语。这是通过将 `Expr` 转换回 `Syntax`，然后再转换为更高级的美观打印数据结构来完成的。这意味着 Lean 实际上不会记住它用来创建某些 `Expr` 的 `Syntax`：必须有代码告诉它如何执行此操作。
 

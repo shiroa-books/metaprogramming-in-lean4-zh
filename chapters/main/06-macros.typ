@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "宏", is-chapter: true)
+#show: book-page.with(title: "6. 宏", is-chapter: true)
 
 = 什么是宏 <section>
 

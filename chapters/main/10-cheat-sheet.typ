@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "Lean4速查表", is-chapter: true)
+#show: book-page.with(title: "10. Lean4速查表", is-chapter: true)
 
 = 读取信息 <section>
 

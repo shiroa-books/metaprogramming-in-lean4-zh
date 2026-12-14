@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "详译", is-chapter: true)
+#show: book-page.with(title: "7. 详译", is-chapter: true)
 
 详译器（Elaborator）是负责将面向用户的 `Syntax` 转换为编译器可以处理的内容的组件。大多数情况下，这意味着将 `Syntax` 转换为 `Expr`，但也有其他用例，例如 `#check` 或 `#eval`。因此，详译器是一大块代码，代码位于#link("https://github.com/leanprover/lean4/blob/master/src/Lean/Elab")[这里]。
 

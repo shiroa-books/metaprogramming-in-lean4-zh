@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "选项", is-chapter: true)
+#show: book-page.with(title: "11. 选项", is-chapter: true)
 
 选项（Option）是一种向元程序和 Lean 编译器传达一些特殊配置的方法。基本上它只是一个 #link("https://github.com/leanprover/lean4/blob/master/src/Lean/Data/KVMap.lean")[`KVMap`]，这是一个从 `Name` 到 `Lean.DataValue` 的简单映射。目前有 6 种数据值： - `String` - `Bool` - `Name` - `Nat` - `Int` - `Syntax`
 

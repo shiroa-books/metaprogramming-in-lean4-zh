@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "表达式", is-chapter: true)
+#show: book-page.with(title: "3. 表达式", is-chapter: true)
 
 表达式（类型为 `Expr` 的项）是 Lean 程序的抽象语法树。这意味着每个可以用 Lean 编写的项都有一个对应的 `Expr`。例如，函数应用 `f e` 由表达式 `Expr.app ⟦f⟧ ⟦e⟧` 表示，其中 `⟦f⟧` 是 `f` 的表示，而 `⟦e⟧` 是 `e` 的表示。类似地，项 `Nat` 由表达式 ``` Expr.const `Nat [] ``` 表示。（反引号和空列表将在下面讨论。）
 

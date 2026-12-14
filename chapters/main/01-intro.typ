@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "介绍", is-chapter: true)
+#show: book-page.with(title: "1. 介绍", is-chapter: true)
 
 本书英文原文：#link("https://leanprover-community.github.io/lean4-metaprogramming-book/")[Metaprogramming in Lean 4]
 

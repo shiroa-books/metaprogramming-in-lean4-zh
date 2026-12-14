@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "证明策略", is-chapter: true)
+#show: book-page.with(title: "9. 证明策略", is-chapter: true)
 
 证明策略(Tactic)是 Lean 程序，用于操纵自定义状态。最终，所有策略都属于 `TacticM Unit` 类型。其类型为：
 

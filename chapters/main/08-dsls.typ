@@ -1,5 +1,5 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "通过详译嵌入DSL", is-chapter: true)
+#show: book-page.with(title: "8. 通过详译嵌入DSL", is-chapter: true)
 
 在本章中，我们将学习如何通过详译（elaboration）来构建一个领域特定语言（DSL）。我们不会全面探索 `MetaM` 的全部功能，而是简单地演示如何访问这个底层机制。
 
