@@ -10,7 +10,7 @@ TacticM = ReaderT Context $ StateRefT State TermElabM
 
 但在演示如何使用 `TacticM` 之前，我们将探索基于宏的策略。
 
-= 通过宏扩展的策略 <section>
+= 9.1. 通过宏扩展的策略 <section>
 
 与 Lean 4 基础架构的许多其他部分一样，策略也可以通过轻量级宏扩展来声明。
 
@@ -25,7 +25,7 @@ example : 1 = 42 := by
   custom_sorry_macro
 ```
 
-== 实现 `trivial`：通过宏扩展实现可扩展的策略 <trivial>
+== 9.1.1. 实现 `trivial`：通过宏扩展实现可扩展的策略 <trivial>
 
 作为更复杂的示例，我们可以编写一个类似 `custom_tactic` 的策略，该策略最初完全未实现，并且可以通过添加更多策略来扩展。我们首先简单地声明这个策略，而不提供任何实现：
 
@@ -80,7 +80,7 @@ example : 43 = 43 ∧ 42 = 42 := by
 
 总结一下，我们声明了一个可扩展的策略，名为 `custom_tactic`。最初，它完全没有任何实现。我们将 `rfl` 作为 `custom_tactic` 的一个实现，这使它能够解决目标 `42 = 42`。然后我们尝试了一个更难的定理 `43 = 43 ∧ 42 = 42`，而 `custom_tactic` 无法解决。随后我们丰富了 `custom_tactic`，使其能够通过 `And.intro` 分解「AND」，并且在两个子情况下递归调用 `custom_tactic`。
 
-== 实现 `<;>`：通过宏扩展实现策略组合器 <section>
+== 9.1.2. 实现 `<;>`：通过宏扩展实现策略组合器 <section>
 
 在上一节中，我们提到 `a <;> b` 意味着「运行 `a`，然后对所有生成的目标运行 `b`」。实际上，`<;>` 本身是一个策略宏。在本节中，我们将实现 `a and_then b` 语法，它代表「运行 `a`，然后对所有目标运行 `b`」。
 
@@ -102,9 +102,9 @@ theorem test_and_then: 1 = 1 ∧ 2 = 2 := by
 -- { left := Eq.refl 1, right := Eq.refl 2 }
 ```
 
-= 探索 `TacticM` <tacticm>
+= 9.2. 探索 `TacticM` <tacticm>
 
-== 最简单的策略：`sorry` <sorry>
+== 9.2.1. 最简单的策略：`sorry` <sorry>
 
 本节我们实现sorry：
 
@@ -164,7 +164,7 @@ theorem test_custom_sorry : 1 = 2 := by
 
 我们不再出现错误 `unsolved goals: ⊢ 1 = 2`。
 
-== `custom_assump` 策略：访问假设 <custom-assump>
+== 9.2.2. `custom_assump` 策略：访问假设 <custom-assump>
 
 在本节中，我们将学习如何访问假设来证明目标。特别是，我们将尝试实现一个策略 `custom_assump`，它会在假设中寻找与目标完全匹配的项，并在可能的情况下解决定理。
 
@@ -335,7 +335,7 @@ example (H1 : 1 = 1) (H2 : 2 = 2) : 2 = 2 := by
 -- ⊢ 2 = 2
 ```
 
-== 调整语境 <section>
+== 9.2.3. 调整语境 <section>
 
 到目前为止，我们只对语境执行了类似读取的操作。但如果我们想要更改语境呢？在本节中，我们将看到如何更改目标的顺序以及如何向其添加内容（新的假设）。
 
@@ -373,7 +373,7 @@ theorem test_faq_have : True := by
   trivial
 ```
 
-== 「获取」和「设置」目标列表 <section>
+== 9.2.4. 「获取」和「设置」目标列表 <section>
 
 为了说明这些操作，我们将构建一个可以反转目标列表的策略。我们可以使用 `Lean.Elab.Tactic.getGoals` 和 `Lean.Elab.Tactic.setGoals`：
 
@@ -402,7 +402,7 @@ theorem test_reverse_goals : (1 = 2 ∧ 3 = 4) ∧ 5 = 6 := by
   all_goals sorry
 ```
 
-= 常见问题 <section>
+= 9.3. 常见问题 <section>
 
 在本节中，我们收集了一些在编写策略时常用的模式，备查。
 
@@ -508,7 +508,7 @@ elab "faq_throw_error" : tactic =>
 
 回答：`Lean.Meta.Tactic.*` 包含使用 `Meta` 单子实现的底层代码，用于提供诸如重写等基本功能。而 `Lean.Elab.Tactic.*` 包含连接 `Lean.Meta` 中的底层开发与策略基础设施及解析前端的高级代码。
 
-= 练习 <section>
+= 9.4. 练习 <section>
 
 + 考虑定理 `p ∧ q ↔ q ∧ p`。我们可以将其证明写为一个证明项，或者使用策略构建它。 当我们将该定理的证明写成证明项时，我们会逐步用特定的表达式填充 `_`，一步一步进行。每一步都对应一个策略。
 

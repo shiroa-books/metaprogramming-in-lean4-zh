@@ -31,7 +31,7 @@ set_option pp.explicit true in
 
 如果你想知道目前有哪些选项可用，你可以直接码出 `set_option` 空一格然后编辑器会自动弹出代码建议。在调试某些元程序时，最有用的一类选项是 `trace.`。
 
-= 元编程中的选项 <section>
+= 11.1. 元编程中的选项 <section>
 
 现在我们已经知道如何设置选项了，接下来我们来看一下元程序如何访问这些选项。最常见的方法是通过 `MonadOptions` 类型类，这个类扩展了 `Monad`，提供了一个函数 `getOptions : m Options`。目前，它在以下类型中得到了实现： - `CoreM` - `CommandElabM` - `LevelElabM` - 所有可以提升上述某个类型操作的 monad（例如 `MetaM` 是从 `CoreM` 提升的）
 
@@ -50,7 +50,7 @@ set_option pp.explicit true in
 
 注意到，获取 `pp.explicit` 的实际实现 `Lean.getPPExplicit` 使用了 `pp.all` 是否被设置作为默认值。
 
-= 自定义选项 <section>
+= 11.2. 自定义选项 <section>
 
 声明我们自己的选项也非常简单。Lean 编译器提供了一个宏 `register_option` 来实现这一功能。让我们来看一下它的用法：
 

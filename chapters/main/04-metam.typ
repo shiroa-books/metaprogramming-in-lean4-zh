@@ -18,9 +18,9 @@ import Lean
 open Lean Lean.Expr Lean.Meta
 ```
 
-= 元变量 <section>
+= 4.1. 元变量 <section>
 
-== 概述 <section>
+== 4.1.1. 概述 <section>
 
 `MetaM` 中的「Meta」指的是元变量，所以我们应该先讨论一下。Lean 用户通常不会与元变量进行太多交互--至少不是主动为之--但它们在元程序中随处可见。有两种方式看待它们：作为表达式中的洞或作为目标。
 
@@ -47,7 +47,7 @@ n m : Nat
 
 这里的 `?x` 是另一个元变量 -- 是两个目标类型中的一个空洞，在证明过程中会被填充。`?x` 的类型是 `Nat`，它的局部语境是 `[n : Nat, m : Nat]`。现在，如果我们通过 `rfl` 解决第一个目标，那么 `?x` 必须是 `n`，因此我们会赋值 `?x := n`。关键是，这同样会影响第二个目标：它的目标将被“更新”为 `n = m`（实际上并不是完全更新，后续会说明）。元变量 `?x` 在它出现的所有地方都代表相同的表达式。
 
-== 通过元变量进行策略通信 <section>
+== 4.1.2. 通过元变量进行策略通信 <section>
 
 策略通过元变量来传递当前的目标。为了理解这一点，我们来看一个简单（但稍显刻意）的证明例子：
 
@@ -104,7 +104,7 @@ example {α} (a : α) (f : α → α) (h : ∀ a, f a = a) : f (f a) = a := by
 
 这个例子还显示了元变量的两种视角 -- 作为表达式中的洞或作为目标 -- 是如何关联的：中间目标是最终证明项中的洞。
 
-== 基本操作 <section>
+== 4.1.3. 基本操作 <section>
 
 让我们具体化这些概念。当我们在 `MetaM` 单子中操作时，我们可以读写访问包含当前声明的元变量信息的 `MetavarContext` 结构。每个元变量由一个 `MVarId`（一个唯一的 `Name`）标识。要创建一个新的元变量，我们使用 `Lean.Meta.mkFreshExprMVar`，其类型如下：
 
@@ -199,7 +199,7 @@ instantiateMVars : Expr → MetaM Expr
 --   meta3: Nat.succ
 ```
 
-== 局部语境 <section>
+== 4.1.4. 局部语境 <section>
 
 考虑表达式 `e`，它引用了唯一名称为 `h` 的自由变量：
 
@@ -282,7 +282,7 @@ def myAssumption (mvarId : MVarId) : MetaM Bool := do
 - `Lean.Meta.isDefEq`：检查两个定义是否在定义上相等。详细信息请参见定义等价部分。
 - `Lean.LocalDecl.toExpr`：是一个辅助函数，用于构建对应于局部假设的 `fvar` 表达式。
 
-== 延迟赋值 <section>
+== 4.1.5. 延迟赋值 <section>
 
 上述关于元变量赋值的讨论有一个遗漏：实际上有两种方式可以为元变量赋值。我们已经看到了一般的赋值方式，另一种称为*延迟赋值*（Delayed Assignments）。
 
@@ -292,7 +292,7 @@ def myAssumption (mvarId : MVarId) : MetaM Bool := do
 
 其次，延迟赋值打破了一种直观的约束。你可能假设在 `instantiateMVars` 的输出中仍然存在的元变量都是未赋值的，因为已赋值的元变量应该已经被替换掉了。但延迟赋值的元变量只有在其赋值的值不包含未赋值的元变量时才能被替换。因此，即使在 `instantiateMVars` 之后，延迟赋值的元变量仍然可能出现在表达式中。
 
-== 元变量深度 <section>
+== 4.1.6. 元变量深度 <section>
 
 元变量深度也是一个较为小众的特性，但有时会派上用场。每个元变量都有一个*深度*（一个自然数），并且 `MetavarContext` 也有一个相应的深度。Lean 只有在元变量的深度等于当前 `MetavarContext` 的深度时才会为其赋值。新创建的元变量继承 `MetavarContext` 的深度，因此默认情况下，每个元变量都是可赋值的。
 
@@ -305,11 +305,11 @@ def myAssumption (mvarId : MVarId) : MetaM Bool := do
 
 这种模式封装在 `Lean.Meta.withNewMCtxDepth` 中。
 
-= 计算 <section>
+= 4.2. 计算 <section>
 
 计算是依值类型理论的核心概念。项 `2`、`Nat.succ 1` 和 `1 + 1` 在计算出相同值的意义上是等价的。我们称它们为*定义等价*。从元编程的角度来看，问题在于定义等价的项可能由完全不同的表达式表示，但我们的用户通常期望适用于 `2` 的策略也适用于 `1 + 1`。因此，当我们编写策略时，必须做额外的工作，以确保定义等价的项得到类似的处理。
 
-== 完全标准化 <section>
+== 4.2.1. 完全标准化 <section>
 
 我们能对计算做的最简单的事情就是将项标准化。对于某些数字类型的例外情况，类型为 `T` 的项 `t` 的标准式是 `T` 构造函数的应用序列。例如，列表的标准式是 `List.cons` 和 `List.nil` 的应用序列。
 
@@ -342,7 +342,7 @@ def someNumber : Nat := (· + 2) $ 3
 -- 5
 ```
 
-== 透明度 <section>
+== 4.2.2. 透明度 <section>
 
 Lean 4 元编程中的一个复杂但重要的细节是，任何给定的表达式都不只有一个标准式，而是根据给定的*透明度（transparency）*来确定其标准式。
 
@@ -409,7 +409,7 @@ set_option pp.explicit true in
 
 为什么要有这么多步骤？基本上是为了性能：如果我们允许标准化总是展开每个常量，诸如类型类搜索等操作的开销将变得无法接受。权衡在于我们必须为每个涉及标准化的操作选择适当的透明度。
 
-== 弱头标准化（Weak Head Normalisation） <weak-head-normalisation>
+== 4.2.3. 弱头标准化（Weak Head Normalisation） <weak-head-normalisation>
 
 透明度解决了标准化中的一些性能问题。但更重要的是要认识到，对于许多情况，我们根本不需要完全标准化术语。假设我们正在构建一个自动拆分类型为 `P ∧ Q` 的假设的策略。如果 `X` 归约为 `P ∧ Q`，我们可能希望这个策略能够识别出假设 `h : X`。但是，如果 `P` 进一步归约为 `Y ∨ Z`，具体的 `Y` 和 `Z` 对我们来说并不重要，归约 `P` 就成了多余的工作。
 
@@ -543,7 +543,7 @@ def matchAndReducing₂ (e : Expr) : MetaM (Option (Expr × Expr × Expr)) := do
 
 这种基于计算的深层匹配是可以自动化的。但在有人构建这种自动化工具之前，我们必须自己确定所需的 `whnf` 调用。
 
-== 定义等价 <section>
+== 4.2.4. 定义等价 <section>
 
 如前述，定义等价是基于计算的相等性。如果两个表达式 `t` 和 `s` 的标准式相等（在当前透明度下），它们就是定义等价（简写作defeq）的。
 
@@ -566,11 +566,11 @@ isDefEq : Expr → Expr → MetaM Bool
   - 合成：`isDefEq` 可以赋值该元变量，但如果可能，尽量避免赋值。例如，假设 `?n` 是一个自然元变量，而 `?s` 是一个合成元变量。当面对 `?s =?= ?n` 的合一问题时，`isDefEq` 会赋值 `?n` 而不是 `?s`。
   - 合成不透明：`isDefEq` 永远不会赋值该元变量。
 
-= 构造表达式 <section>
+= 4.3. 构造表达式 <section>
 
 在前一章中，我们看到了用于构建表达式的一些基本函数：`Expr.app`、`Expr.const`、`mkAppN` 等。这些函数本身没有问题，但 `MetaM` 的附加功能通常提供了更方便的方式。
 
-== 应用 <section>
+== 4.3.1. 应用 <section>
 
 当我们编写常规的 Lean 代码时，Lean 会帮助我们推断许多隐式参数和宇宙级别。如果不这样做，我们的代码将显得相当冗长：
 
@@ -634,7 +634,7 @@ def ordExpr : MetaM Expr := do
 
 与 `mkAppM` 类似，`mkAppOptM` 也有一个加了撇号的变体 `Lean.Meta.mkAppOptM'`，它将第一个参数从 `Name` 改为 `Expr`。包含 `mkAppM` 的文件还包含了其他各种帮助函数，例如用于构造列表字面量或 `sorry` 的函数。
 
-== Lambdas 和 Foralls <lambdas-foralls>
+== 4.3.2. Lambdas 和 Foralls <lambdas-foralls>
 
 另一个常见的任务是构造涉及 `λ` 或 `∀` 绑定的表达式。假设我们想创建表达式 `λ (x : Nat), Nat.add x x`。一种方法是直接写出 lambda：
 
@@ -720,7 +720,7 @@ elab "someProp" : term => somePropExpr
 -- ∀ (n : Nat), Nat.succ n = Nat.succ (Nat.succ n)
 ```
 
-== 解构表达式 <section>
+== 4.3.3. 解构表达式 <section>
 
 就像我们可以在 `MetaM` 中更轻松地构造表达式一样，我们也可以更轻松地解构表达式。特别有用的是一组用于解构以 `λ` 和 `∀` 绑定器开头的表达式的函数。
 
@@ -785,7 +785,7 @@ example (h : α → β) (a : α) : β := by
   myApply a
 ```
 
-= 回溯 <section>
+= 4.4. 回溯 <section>
 
 许多策略自然需要回溯的能力：也就是能够回到先前的状态，就像策略从未执行过一样。以下是一些例子：
 
@@ -847,7 +847,7 @@ catch e =>
 
 在下一章中，我们将进入详译主题，你在本章中已经多次见到它的几个方面。我们首先讨论 Lean 的语法系统，它允许你向 Lean 的解析器添加自定义语法结构。
 
-= 习题 <section>
+= 4.5. 习题 <section>
 
 + \[*元变量*\] 创建一个类型为 `Nat` 的元变量，并为其赋值 `3`。 请注意，更改元变量的类型，例如从 `Nat` 更改为 `String` 不会引发任何错误 - 这就是为什么我们必须确保 *「(a) `val` 必须具有 `mvarId` 的目标类型，并且 (b) `val` 必须仅包含来自 `mvarId` 局部语境的 `fvars`」*。
 + \[*元变量*\] `instantiateMVars (Lean.mkAppN (Expr.const 'Nat.add []) #[mkNatLit 1, mkNatLit 2])` 会输出什么？

@@ -1,7 +1,7 @@
 #import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "10. Lean4速查表", is-chapter: true)
 
-= 读取信息 <section>
+= 10.1. 读取信息 <section>
 
 - 读取目标：`Lean.Elab.Tactic.getMainGoal`
 
@@ -26,7 +26,7 @@
 
   用法：`let expr_type ← Lean.Meta.inferType expr`
 
-= 操纵表达式 <section>
+= 10.2. 操纵表达式 <section>
 
 - 把声明转换为表达式：`Lean.LocalDecl.toExpr`
 
@@ -36,11 +36,11 @@
 - 检查两个表达式是否定义等价：`Lean.Meta.isDefEq ex1 ex2` 当 `ex1 ex2 : Lean.Expr` 在语境中。返回一个 `Lean.MetaM Bool`
 - 选择一个目标：`Lean.Elab.Tactic.closeMainGoal expr` 当 `expr : Lean.Expr` 在语境中
 
-= 更多命令 <section>
+= 10.3. 更多命令 <section>
 
 - meta-sorry: `Lean.Elab.admitGoal goal`，当 `goal : Lean.MVarId` 是当前目标
 
-= 打印和显示报错 <section>
+= 10.4. 打印和显示报错 <section>
 
 - 打印一句话：
 

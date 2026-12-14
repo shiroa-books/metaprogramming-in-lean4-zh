@@ -6,9 +6,9 @@ import Lean
 open Lean Meta
 ```
 
-= Expressions: Solutions <expressions-solutions>
+= 13.1. Expressions: Solutions <expressions-solutions>
 
-== 1. <section>
+== 13.1.1. 1. <section>
 
 ```lean
 def one : Expr :=
@@ -19,7 +19,7 @@ elab "one" : term => return one
 #reduce one -- 3
 ```
 
-== 2. <section-1>
+== 13.1.2. 2. <section-1>
 
 ```lean
 def two : Expr :=
@@ -30,7 +30,7 @@ elab "two" : term => return two
 #reduce two -- 3
 ```
 
-== 3. <section-2>
+== 13.1.3. 3. <section-2>
 
 ```lean
 def three : Expr :=
@@ -43,7 +43,7 @@ elab "three" : term => return three
 #reduce three 6 -- 7
 ```
 
-== 4. <section-3>
+== 13.1.4. 4. <section-3>
 
 ```lean
 def four : Expr :=
@@ -71,7 +71,7 @@ elab "four" : term => return four
 #reduce four 666 1 2 -- 668
 ```
 
-== 5. <section-4>
+== 13.1.5. 5. <section-4>
 
 ```lean
 def five :=
@@ -88,7 +88,7 @@ elab "five" : term => return five
 #reduce five 4 5 -- 9
 ```
 
-== 6. <section-5>
+== 13.1.6. 6. <section-5>
 
 ```lean
 def six :=
@@ -101,7 +101,7 @@ elab "six" : term => return six
 #eval six "world" -- "Hello, world"
 ```
 
-== 7. <section-6>
+== 13.1.7. 7. <section-6>
 
 ```lean
 def seven : Expr :=
@@ -114,7 +114,7 @@ elab "seven" : term => return seven
 #reduce seven -- ∀ (x : Prop), x ∧ x
 ```
 
-== 8. <section-7>
+== 13.1.8. 8. <section-7>
 
 ```lean
 def eight : Expr :=
@@ -127,7 +127,7 @@ elab "eight" : term => return eight
 #reduce eight -- Nat → String
 ```
 
-== 9. <section-8>
+== 13.1.9. 9. <section-8>
 
 ```lean
 def nine : Expr :=
@@ -144,7 +144,7 @@ elab "nine" : term => return nine
 #reduce nine -- fun p hP => hP
 ```
 
-== 10. <section-9>
+== 13.1.10. 10. <section-9>
 
 ```lean
 def ten : Expr :=

@@ -9,7 +9,7 @@ Lean 的美观打印器用于向用户呈现已详译的术语。这是通过将
 - *#link("https://github.com/leanprover/lean4/blob/master/src/Lean/PrettyPrinter/Parenthesizer.lean")[括号添加器]* 负责在 `Syntax` 树中添加括号，它认为在某些地方括号会有帮助。
 - *#link("https://github.com/leanprover/lean4/blob/master/src/Lean/PrettyPrinter/Formatter.lean")[格式化器]* 负责将加了括号的 `Syntax` 树转换为包含更多美观打印信息（如显式空格）的 `Format` 对象。
 
-= 反详译 <section>
+= 12.1. 反详译 <section>
 
 顾名思义，反详译器在某种意义上是详译器的反面。反详译器的任务是将由详译器生成的 `Expr` 转换回 `Syntax`，如果再次详译，应该生成一个与输入行为相同的 `Expr`。
 
@@ -21,7 +21,7 @@ Lean 的美观打印器用于向用户呈现已详译的术语。这是通过将
 - 它可以使用 `whenPPOption` 等函数与 `pp` 选项交互。
 - 您可以使用 `SubExpr.getExpr` 获取当前的子表达式。`SubExpr` 模块中还围绕这个概念定义了整个 API。
 
-== 创建我们自己的反详译器 <section>
+== 12.1.1. 创建我们自己的反详译器 <section>
 
 像元编程中的许多事情一样，反详译器基于属性，在这种情况下是 `delab` 属性。`delab` 期望以 `Name` 作为参数，这个名称必须以 `Expr` 构造函数的名称开头，最常见的是 `const` 或 `app`。此构造函数名称后面跟着我们想要反详译的常量名称。例如，如果我们想以特殊方式反详译函数 `foo`，我们将使用 `app.foo`。让我们来看一下实际操作：
 
@@ -78,7 +78,7 @@ def delabfooFinal : Delab := do
 
 你能扩展 `delabFooFinal` 来处理非完整应用的情况吗？
 
-= 反扩展器 <section>
+= 12.2. 反扩展器 <section>
 
 虽然反详译器非常强大，但很多情况下并不需要使用它们。如果你查看 Lean 编译器中的 `@[delab` 或 `@[builtin_delab`（编译器使用的 `delab` 属性的特殊版本，我们对此不关心），你会发现它们的出现次数很少。这是因为大多数美观打印实际上是由所谓的反扩展器完成的。与反详译器不同，反扩展器的类型是 `Lean.PrettyPrinter.Unexpander`，这实际上是 `Syntax → Lean.PrettyPrinter.UnexpandM Syntax` 的别名。正如你所看到的，它们是 `Syntax` 到 `Syntax` 的转换，类似于宏，区别在于它们应该是宏的逆向操作。`UnexpandM` monad 比 `DelabM` 弱得多，但它仍然具有：
 
@@ -102,7 +102,7 @@ def unexpMyId : Unexpander
 
 关于一些反扩展器的不错示例，你可以查看 #link("https://github.com/leanprover/lean4/blob/master/src/Init/NotationExtra.lean")[NotationExtra]
 
-== 项目示例 <section>
+== 12.2.1. 项目示例 <section>
 
 像往常一样，我们将在本章末进行一个迷你项目。这次我们将为一个迷你编程语言构建自己的反扩展器。请注意，许多定义语法的方法已经内置了生成所需的漂亮打印代码，例如 `infix` 和 `notation`（但不包括 `macro_rules`）。因此，对于简单的语法，你不需要自己手动编写这些代码。
 
